@@ -7,3 +7,9 @@ First of all, you need a server to run Lethe on. ***This is NOT your Discord ser
 
 ## An Account For Your Bot
 While Lethe can run on your own Discord account, I don't recommend it because it's probably confusing to the people who are gonna use your bot eventually. Fortunately, creating a Discord account is super easy and you've probably done it already. Just choose any username (it doesn't necessarily have to be Lethe, just give it any name you like such as "DJ Bot", "Music Bot" or whatever) and any password and make sure you write them down somewhere, you'll need them later. Also, once you've created your account, you should join the server you want Lethe to run in - Lethe doesn't automatically join your server, it just interacts with servers it is in already.
+
+Now it's time for the actual installation. There's a large difference based on the operating system you're running on. 
+
+## Windows
+
+## Linux
