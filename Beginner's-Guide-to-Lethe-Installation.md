@@ -57,3 +57,28 @@ node lethe.js EMAIL PASSWORD API-KEY
 Replace `EMAIL` with the email address used to create the bot's account and `PASSWORD` with the bot's account password. `API-KEY` can be replaced with a [YouTube API key](https://developers.google.com/youtube/v3/getting-started), but it's optional - if you don't give it one, Lethe will still work, just specific commands won't. If you didn't get any errors while starting it, you're ready to try it out on Discord!
 
 ## Windows
+Windows installation is more tricky because Lethe relies on a module (node-opus) that has to be compiled from source, and Windows isn't exactly the most convenient platform for doing that.
+
+### node.js
+First of all, install Node.js using the [installer](https://nodejs.org/en/). Use the latest stable version (the button on the right, 5.3.0 at the time of writing). When installing it, make sure that *all* features are enabled. After installation, test that it works by opening a command prompt and running `node --version` - it should output the version you installed if it was installed successful.
+
+### ffmpeg
+FFmpeg is a media encoder used to decode YouTube's audio format and encode it into something Discord can work with. Download the latest Windows **static** build from [here](http://ffmpeg.zeranoe.com/builds/) and extract it somewhere. (You may need to install [7-zip](http://7-zip.org/) in order to be able to extract it). Then, you need the FFmpeg executable path to your PATH environment variable. For instructions how to add something to it, look [here](http://www.computerhope.com/issues/ch000549.htm) - simply put a semicolon at the end and then the full path to the `bin` folder inside the FFmpeg extraction path. you extracted FFmpeg into. To verify that this worked, open a **new** command prompt and run `ffmpeg`. If it worked, you should get some information about FFmpeg and how to get help with using it. (You can ignore this help, Lethe will do the usage for you.)
+
+### node-opus build dependencies
+Here comes the complicated part. Install [the node-gyp dependencies](https://github.com/nodejs/node-gyp#installation) (everything in the "On Windows:" part specific to your particular version - you don't need to install node-gyp itself). Make sure you add Python to your PATH by selecting the option in the Python installer (it's disabled by default).
+
+### Lethe itself
+You need to clone the Lethe repository using Git to run it. (It's also possible to download the source code directly from Github, however this is not recommended as it will be hard to update it later.) Download [Git for Windows](http://git-for-windows.github.io/) and open the installer. Select "Use Git from the Windows Command Prompt" when it asks you. Keep the next setting at the default and then select "Use Windows' default console window" for the setting after that. Keep file system caching disabled and install it. Then, open a new command prompt again and enter the following command:
+```
+git clone https://github.com/meew0/Lethe.git
+```
+Then, install the node dependencies:
+```
+npm install
+```
+If you get an error that "`node-gyp rebuild`" has failed, then you haven't installed the build dependencies correctly. Please redo the node-opus dependency instructions above. If it works, you can finally run Lethe:
+```
+node lethe.js EMAIL PASSWORD API-KEY
+```
+Replace `EMAIL` with the email address used to create the bot's account and `PASSWORD` with the bot's account password. `API-KEY` can be replaced with a [YouTube API key](https://developers.google.com/youtube/v3/getting-started), but it's optional - if you don't give it one, Lethe will still work, just specific commands won't. If you didn't get any errors while starting it, you're ready to try it out on Discord!
